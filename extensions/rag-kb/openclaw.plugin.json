@@ -1,0 +1,73 @@
+{
+  "id": "rag-kb",
+  "uiHints": {
+    "embedding.baseUrl": {
+      "label": "Embedding API Base URL",
+      "placeholder": "http://localhost:11434/v1",
+      "help": "OpenAI-compatible embedding API (e.g. Ollama at localhost:11434/v1)"
+    },
+    "embedding.model": {
+      "label": "Embedding Model",
+      "placeholder": "nomic-embed-text",
+      "help": "Model name for embedding generation"
+    },
+    "embedding.apiKey": {
+      "label": "API Key",
+      "sensitive": true,
+      "placeholder": "ollama",
+      "help": "API key (use 'ollama' for local Ollama)"
+    },
+    "embedding.dimensions": {
+      "label": "Vector Dimensions",
+      "placeholder": "768",
+      "help": "Embedding dimensions (768 for nomic-embed-text, 1536 for text-embedding-3-small)",
+      "advanced": true
+    },
+    "search.topK": {
+      "label": "Top K Results",
+      "placeholder": "5",
+      "help": "Default number of results for kb_search",
+      "advanced": true
+    },
+    "search.minScore": {
+      "label": "Minimum Score",
+      "placeholder": "0.3",
+      "help": "Minimum similarity score to include in results",
+      "advanced": true
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "embedding": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "baseUrl": { "type": "string" },
+          "model": { "type": "string" },
+          "apiKey": { "type": "string" },
+          "dimensions": { "type": "number" }
+        }
+      },
+      "search": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topK": { "type": "number" },
+          "minScore": { "type": "number" },
+          "vectorWeight": { "type": "number" },
+          "textWeight": { "type": "number" }
+        }
+      },
+      "queryRewrite": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": { "type": "boolean" }
+        }
+      },
+      "dbPath": { "type": "string" }
+    }
+  }
+}

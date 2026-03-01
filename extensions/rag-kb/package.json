@@ -1,0 +1,18 @@
+{
+  "name": "@openclaw/rag-kb",
+  "version": "2026.2.27",
+  "private": true,
+  "description": "Agentic RAG knowledge base plugin with tool-based retrieval and query rewriting",
+  "type": "module",
+  "dependencies": {
+    "@sinclair/typebox": "0.34.48"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.1.26"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
